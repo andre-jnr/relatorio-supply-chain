@@ -3,3 +3,4 @@
 __pycache__/
 logs/
 dados/provisoes.db*
+servidor/.node

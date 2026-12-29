@@ -19,6 +19,20 @@ python app.py --testar   :: testa a conexão com cada unidade
 
 O painel **não tem login**. No modo `--producao`, qualquer pessoa da rede vê os valores e pode mexer nas provisões.
 
+## Publicar no servidor (Windows)
+
+1. Copie a pasta do projeto para o servidor.
+2. Tenha o Python 3.10+ instalado.
+3. Crie o `.env` a partir do `.env.example`, com o login dos bancos SISMOURA.
+4. Clique duas vezes em `servidor\instalar.bat` e confirme o pedido de administrador.
+
+Sobe sozinho ao ligar o computador (tarefa agendada "Supply Chain (3021)"), reinicia se cair,
+e fica acessível em http://NOME-DO-SERVIDOR:3021. Log: `logs\servidor.log`.
+Para atualizar: copie os arquivos novos e rode o `instalar.bat` de novo. **Não sobrescreva `dados\provisoes.db`** do servidor: são as provisões lançadas lá.
+Para remover: `servidor\desinstalar.bat` (não apaga dados).
+
+Para usar a classificação das contas do painel 3017, as duas pastas precisam estar lado a lado no servidor, ou ajuste `ARQUIVO_CONTAS` no `.env`. Senão vale a cópia de `dados/classificacao.json`, que não se atualiza sozinha.
+
 ## Telas
 
 | Aba | O que mostra |
