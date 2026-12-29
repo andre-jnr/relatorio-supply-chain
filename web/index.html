@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supply Chain</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2312294a'/><path d='M8 23v-7M14 23V9M20 23v-10M26 23v-4' stroke='white' stroke-width='3.4' stroke-linecap='round'/></svg>">
+<script>
+(function () { // aplica o tema antes de desenhar a página
+  var t = null; try { t = localStorage.getItem("cap-tema"); } catch (e) {}
+  if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "claro";
+  document.documentElement.dataset.tema = t;
+})();
+</script>
+<link rel="stylesheet" href="css/tabela.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="topo">
+  <div class="topo-dentro">
+    <div class="marca">
+      <h1>Supply Chain</h1>
+      <span id="unidade-nome" class="unidade"></span>
+      <select id="unidade" aria-label="Unidade" hidden></select>
+    </div>
+    <nav class="abas" role="tablist" aria-label="Seções">
+      <button role="tab" data-aba="painel">Painel</button>
+      <button role="tab" data-aba="pagamentos">Pagamentos</button>
+      <button role="tab" data-aba="provisoes">Provisões <span id="n-prov" class="conta" hidden></span></button>
+    </nav>
+    <div class="topo-acoes">
+      <span id="atualizado" class="atualizado"></span>
+      <button id="btn-atualizar" class="btn btn-icone" title="Buscar de novo no SISMOURA" aria-label="Atualizar">
+        <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v4.5h-4.5"/></svg></button>
+      <button id="btn-tema" class="btn btn-icone" title="Tema claro ou escuro" aria-label="Trocar tema">
+        <svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></button>
+      <button class="btn btn-primario" data-nova-provisao>+ Provisão</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div id="erro" class="erro" role="alert" hidden></div>
+  <div id="carregando" class="carregando">Buscando os títulos no SISMOURA…</div>
+
+  <div id="conteudo" hidden>
+    <section id="filtros">
+      <div id="meses" class="meses" role="group" aria-label="Período"></div>
+      <div class="barra">
+        <div class="segmentado" id="situacao" role="group" aria-label="Situação">
+          <button data-v="apagar">A pagar</button><button data-v="pagas">Pagas</button><button data-v="tudo">Tudo</button>
+        </div>
+        <div class="incluir" role="group" aria-label="Incluir nos totais">
+          <label><input type="checkbox" data-inc="prov"> Provisões</label>
+          <label><input type="checkbox" data-inc="transf"> Transferências</label>
+          <label title="Empréstimos, compra de imóvel, distribuição de sócios e outras contas marcadas como fora do gerencial"><input type="checkbox" data-inc="fora"> Fora do gerencial</label>
+        </div>
+        <div id="ativos" class="ativos"></div>
+      </div>
+    </section>
+
+    <section id="aba-painel" class="aba">
+      <div class="indicadores" id="indicadores"></div>
+
+      <article class="card">
+        <div class="card-topo linha">
+          <div><h2 id="dia-titulo"></h2><p id="dia-sub"></p></div>
+          <div class="controles">
+            <div class="segmentado" id="cor" role="group" aria-label="Dividir as barras por">
+              <button data-v="situacao">Situação</button><button data-v="plano">Plano</button><button data-v="grupo">Classificação</button>
+            </div>
+            <div class="segmentado" id="vista" role="group" aria-label="Forma de ver">
+              <button data-v="grafico">Gráfico</button><button data-v="calendario">Calendário</button>
+            </div>
+          </div>
+        </div>
+        <div id="legenda" class="legenda"></div>
+        <div id="dias"></div>
+        <div id="selecao" class="selecao"></div>
+      </article>
+
+      <div class="quebras">
+        <article class="card" id="card-conta">
+          <div class="card-topo"><h2>Por conta contábil</h2><p>A cor indica o plano de contas. Clique para filtrar.</p></div>
+          <ol class="ranking" id="g-conta"></ol>
+          <button class="btn btn-fantasma" id="mais-conta" hidden></button>
+        </article>
+        <div class="coluna">
+          <article class="card"><div class="card-topo"><h2>Por plano de contas</h2></div><div id="g-plano"></div></article>
+          <article class="card"><div class="card-topo"><h2>Por classificação</h2><p>Grupos de pagamento, os mesmos dos outros relatórios.</p></div>
+            <ol class="ranking" id="g-grupo"></ol><button class="btn btn-fantasma" id="mais-grupo" hidden></button></article>
+        </div>
+      </div>
+      <p class="nota">Tudo é organizado pela data de vencimento. A pagar usa o valor do título; pagas usam o valor pago.</p>
+    </section>
+
+    <section id="aba-pagamentos" class="aba" hidden><div id="t-pagamentos"></div></section>
+
+    <section id="aba-provisoes" class="aba" hidden>
+      <div id="resumo-prov" class="resumo-prov"></div>
+      <div id="t-provisoes"></div>
+    </section>
+  </div>
+</main>
+<div id="dica" class="dica" role="tooltip"></div>
+<script src="js/util.js"></script>
+<script src="js/tabela.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+/* Tabelas com filtro do Excel: mesmo componente do painel Pagamentos por plano de contas. */
+/* ---------------------------------------------------------------- tabelas */
+.tabela-card { padding: 0; overflow: hidden; }
+.tabela-topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 16px 18px 12px; flex-wrap: wrap; }
+.tabela-acoes { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.busca { position: relative; display: flex; align-items: center; }
+.busca svg { position: absolute; left: 10px; width: 16px; fill: var(--tinta-3); }
+.busca input {
+  height: 36px; width: 240px; padding: 0 10px 0 32px; border-radius: 9px; border: 1px solid var(--borda-forte);
+  background: var(--card); color: var(--tinta);
+}
+.tabela-chips { display: flex; gap: 6px; flex-wrap: wrap; padding: 0 18px 10px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 5px; background: var(--destaque-suave); color: var(--tinta);
+  border-radius: 20px; padding: 3px 4px 3px 11px; font-size: 12.5px; max-width: 420px;
+}
+.chip b { font-weight: 600; }
+.chip button { border: 0; background: none; cursor: pointer; width: 20px; height: 20px; border-radius: 50%; color: var(--tinta-2); font-size: 15px; line-height: 1; }
+.chip button:hover { background: var(--borda-forte); color: var(--tinta); }
+.tabela-rolagem { overflow: auto; max-height: 68vh; border-top: 1px solid var(--borda); }
+table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; }
+thead th {
+  position: sticky; top: 0; z-index: 2; background: var(--card-2); text-align: left; font-weight: 600; color: var(--tinta-2);
+  font-size: 12px; padding: 0; border-bottom: 1px solid var(--borda-forte); white-space: nowrap; cursor: pointer; user-select: none;
+}
+.th-conteudo { display: flex; align-items: center; justify-content: space-between; gap: 4px; padding: 9px 6px 9px 12px; }
+th.num .th-conteudo { justify-content: flex-end; }
+th.num .th-titulo { text-align: right; }
+.th-ordem { color: var(--destaque); margin-left: 4px; font-size: 10px; }
+.th-filtro {
+  border: 1px solid transparent; background: none; width: 24px; height: 24px; border-radius: 6px; cursor: pointer;
+  display: grid; place-items: center; color: var(--tinta-3); flex: none;
+}
+.th-filtro svg { width: 14px; }
+.th-filtro:hover { background: var(--card); border-color: var(--borda-forte); color: var(--tinta); }
+.th-filtro.ativo { background: var(--destaque); color: #fff; }
+tbody td { padding: 8px 12px; border-bottom: 1px solid var(--borda); vertical-align: top; }
+tbody tr:hover td { background: var(--card-2); }
+tbody tr.clicavel { cursor: pointer; }
+tbody tr.vazio td { text-align: center; color: var(--tinta-3); padding: 34px; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.data { white-space: nowrap; font-variant-numeric: tabular-nums; }
+td.col-obs { min-width: 220px; max-width: 360px; color: var(--tinta-2); font-size: 12.5px; }
+.obs { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+tbody td { line-height: 1.35; }
+td.col-texto-longo { min-width: 180px; }
+td.col-suave { color: var(--tinta-2); }
+th.col-var, td.col-var { background-clip: padding-box; }
+tfoot td {
+  position: sticky; bottom: 0; background: var(--card-2); font-weight: 700; padding: 10px 12px;
+  border-top: 1px solid var(--borda-forte); font-variant-numeric: tabular-nums;
+}
+.tabela-rodape { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 18px; border-top: 1px solid var(--borda); color: var(--tinta-2); font-size: 12.5px; flex-wrap: wrap; }
+.paginacao { display: flex; align-items: center; gap: 6px; }
+.paginacao select { height: 28px; border-radius: 7px; border: 1px solid var(--borda-forte); background: var(--card); margin-left: 6px; }
+.paginacao label { margin-right: 10px; }
+.btn-pag { width: 28px; height: 28px; border-radius: 7px; border: 1px solid var(--borda-forte); background: var(--card); cursor: pointer; }
+.btn-pag:disabled { opacity: 0.35; cursor: default; }
+.btn-pag:not(:disabled):hover { border-color: var(--destaque); color: var(--destaque); }
+
+/* filtro da coluna (estilo Excel) */
+.popover-filtro {
+  position: absolute; z-index: 70; width: 300px; background: var(--card); color: var(--tinta);
+  border: 1px solid var(--borda-forte); border-radius: 12px; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.18);
+  padding: 10px; display: flex; flex-direction: column; gap: 8px; font-size: 13px;
+}
+.pf-ordem { display: flex; flex-direction: column; border-bottom: 1px solid var(--borda); padding-bottom: 6px; }
+.pf-ordem button { text-align: left; border: 0; background: none; padding: 7px 8px; border-radius: 7px; cursor: pointer; }
+.pf-ordem button:hover { background: var(--card-2); }
+.pf-faixa { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.pf-faixa label { display: flex; flex-direction: column; gap: 3px; font-size: 11.5px; color: var(--tinta-2); }
+.pf-faixa input, .pf-busca { height: 32px; border-radius: 8px; border: 1px solid var(--borda-forte); background: var(--card); padding: 0 8px; min-width: 0; }
+.pf-todos { display: flex; align-items: center; gap: 8px; padding: 2px 6px; font-weight: 600; }
+.pf-lista { max-height: 250px; overflow: auto; border: 1px solid var(--borda); border-radius: 8px; padding: 4px; }
+.pf-lista label { display: flex; align-items: center; gap: 8px; padding: 5px 6px; border-radius: 6px; cursor: pointer; }
+.pf-lista label:hover { background: var(--card-2); }
+.pf-txt { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pf-n { color: var(--tinta-3); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.pf-mais { color: var(--tinta-2); font-size: 12px; margin: 6px; }
+.pf-botoes { display: flex; justify-content: flex-end; gap: 8px; }
+.pf-botoes .btn { height: 32px; }
+input[type="checkbox"] { accent-color: var(--destaque); width: 15px; height: 15px; }
+
